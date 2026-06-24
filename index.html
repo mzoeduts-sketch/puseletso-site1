@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Puseletso ❤️</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff8fb1,#ffd6e7);
+overflow:hidden;
+}
+
+/* LOADING */
+#loading{
+position:fixed;
+inset:0;
+background:#ff4d88;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+/* APP */
+#app{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+padding:10px;
+}
+
+.card{
+width:100%;
+max-width:520px;
+background:white;
+border-radius:25px;
+padding:24px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+position:relative;
+}
+
+.kitty{
+font-size:72px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-10px);}
+}
+
+h1,h2{
+font-family:'Pacifico',cursive;
+color:#ff4d88;
+}
+
+p{
+font-size:16px;
+line-height:1.7;
+color:#444;
+}
+
+.btn{
+padding:12px 18px;
+border:none;
+border-radius:25px;
+margin:6px;
+cursor:pointer;
+font-family:'Poppins';
+}
+
+.yes{background:#ff4d88;color:white;}
+.no{background:#ddd;}
+
+.chatBubble{
+background:#ffe3ec;
+padding:12px;
+border-radius:14px;
+display:inline-block;
+margin:10px 0;
+}
+
+.heart{
+position:fixed;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+.typing{
+border-right:2px solid #ff4d88;
+white-space:nowrap;
+overflow:hidden;
+display:inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="loading">
+<h2>For Puseletso ❤️</h2>
+<p>loading feelings...</p>
+</div>
+
+<div id="app">
+<div class="card">
+
+<div class="kitty">🐱🤓</div>
+
+<h1 id="title"></h1>
+<p id="text"></p>
+<div id="buttons"></div>
+
+</div>
+</div>
+
+<script>
+
+setTimeout(()=>{
+loading.style.display='none';
+app.style.display='flex';
+},2000);
+
+/* music */
+document.addEventListener('click',()=>{
+music.play().catch(()=>{});
+},{once:true});
+
+/* hearts */
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='heart';
+h.innerHTML='❤️';
+h.style.left=Math.random()*100+'vw';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},500);
+
+/* pages */
+const pages=[
+{
+t:"Hey Puseletso...",
+p:"Can I borrow a few moments of your time? ❤️",
+b:["Of course 😌"],
+r:["Thank goodness. This website would've been awkward otherwise. 😭"]
+},
+{
+t:"Quick Question...",
+p:"How are you so pretty and still allowed on the internet?",
+b:["Natural talent 😎","I don't know 🤭"],
+r:["That explains a lot actually. 😌","Ayy shukth akekh' oyokwaz... 🤔❤️"]
+},
+{
+t:"Another Question...",
+p:"If you had to rate yourself from 1 to 10...",
+b:["10 😌","Also 10 😌"],
+r:["Confidence. I'd love to see from you. 😎","Correct answer. 😌"]
+},
+{
+t:"Would You Rather...",
+p:"Delete all Doja Cat's music forever or let me take care of you? 👀",
+b:["Delete 😭","Let you take care 🤭"],
+r:["Haa 👀","Excellent choice 😁🤭"]
+},
+{
+t:"Hard Question...",
+p:"Cat 🐱 or Whale 🐋?",
+b:["Cat","Whale"],
+r:["ayy vele iyo nakekelwa uban 😭","The cat will never forgive you 😭"]
+},
+{
+t:"Scenario...",
+p:"Someone thinks about you way more than they should...",
+b:["Seek help 😂","Tell me 🤭"],
+r:["ngyolithola kuph 😭","Interesting... 👀"]
+},
+{
+t:"Last Question...",
+p:"Promise?",
+b:["Promise 🤞"],
+r:["Okay... here goes ❤️"]
+}
+];
+
+let i=0;
+
+function render(){
+let p=pages[i];
+title.innerText=p.t;
+text.innerText=p.p;
+buttons.innerHTML='';
+
+p.b.forEach((btxt,idx)=>{
+let btn=document.createElement('button');
+btn.className='btn yes';
+btn.innerText=btxt;
+
+btn.onclick=()=>{
+
+buttons.innerHTML=`<div class="chatBubble">${p.r[idx]}</div>
+<br><br>
+<button class="btn yes">Continue ➜</button>`;
+
+buttons.querySelector('button').onclick=()=>{
+i++;
+if(i<pages.length){
+render();
+}else finalQuestion();
+};
+};
+
+buttons.appendChild(btn);
+});
+}
+
+/* FINAL QUESTION */
+function finalQuestion(){
+
+buttons.innerHTML=`<h2 id="q"></h2>`;
+
+let text="Will you be my Shinobu? ❤️";
+let x=0;
+
+let typing=setInterval(()=>{
+document.getElementById("q").innerHTML+=text[x];
+x++;
+if(x>=text.length){
+clearInterval(typing);
+
+let yes=document.createElement('button');
+yes.className='btn yes';
+yes.innerText='YES ❤️';
+
+let no=document.createElement('button');
+no.className='btn no';
+no.innerText='NO 😭';
+
+buttons.appendChild(document.createElement('br'));
+buttons.appendChild(yes);
+buttons.appendChild(no);
+
+no.onmouseover=()=>{
+no.style.position='fixed';
+no.style.left=Math.random()*85+'vw';
+no.style.top=Math.random()*85+'vh';
+};
+
+yes.onclick=success;
+
+}
+},80);
+}
+
+/* SUCCESS */
+function success(){
+
+document.querySelector('.card').innerHTML=`
+<div class="kitty">🐱🤓</div>
+
+<h1>YAYYYYY ❤️🎉</h1>
+
+<p>
+Puseletso...<br><br>
+
+I know rn we are busy ngapha iskolo and ne distance yabo it makes it harder for me..US?.<br><br>
+
+But then ha ke boa, I'll make sure we recover all those missed moments together.<br><br>
+
+It's just sad we started talking mangiceda ukuhamba... let's make it all count when I come back 💗<br><br>
+
+Thank you for being my Shinobu 😁 I won't disappoint you ❤️
+</p>
+`;
+
+}
+
+/* start */
+render();
+
+</script>
+
+</body>
+</html>
